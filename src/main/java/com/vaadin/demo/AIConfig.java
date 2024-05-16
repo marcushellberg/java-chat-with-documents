@@ -4,9 +4,6 @@ import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
 import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
-import dev.langchain4j.memory.chat.TokenWindowChatMemory;
-import dev.langchain4j.model.Tokenizer;
-import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.store.embedding.EmbeddingStore;
@@ -25,7 +22,7 @@ public class AIConfig {
 
     private static final Logger log = LoggerFactory.getLogger(AIConfig.class);
 
-    @Value("${docs.location}")
+    @Value("${ai.docs.location}")
     private String docsLocation;
 
 
@@ -64,7 +61,7 @@ public class AIConfig {
                 return;
             }
             log.info("Importing documents from {}", docsLocation);
-            var docs = FileSystemDocumentLoader.loadDocuments(docsLocation);
+            var docs = FileSystemDocumentLoader.loadDocumentsRecursively(docsLocation);
             EmbeddingStoreIngestor.ingest(docs, embeddingStore);
             log.info("Imported {} documents", docs.size());
         };
