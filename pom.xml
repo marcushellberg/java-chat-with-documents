@@ -11,14 +11,14 @@
 
     <properties>
         <java.version>17</java.version>
-        <vaadin.version>24.4.0.beta1</vaadin.version>
-        <langchain.version>0.30.0</langchain.version>
+        <vaadin.version>24.8.6</vaadin.version>
+        <langchain.version>1.3.0-beta9</langchain.version>
     </properties>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.5</version>
+        <version>3.5.4</version>
     </parent>
 
     <repositories>
